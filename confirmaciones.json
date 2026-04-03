@@ -1,7 +1,7 @@
 {
   "resumen": {
-    "total": 1,
-    "confirmados": 1,
+    "total": 3,
+    "confirmados": 3,
     "no_asisten": 0
   },
   "lista": [
@@ -10,6 +10,18 @@
       "personas": "3",
       "asistencia": "si",
       "mensaje": "dsadas"
+    },
+    {
+      "nombre": "Diego",
+      "personas": "4",
+      "asistencia": "si",
+      "mensaje": "BÑABÑA"
+    },
+    {
+      "nombre": "Dieg",
+      "personas": "2",
+      "asistencia": "si",
+      "mensaje": "asdads"
     }
   ]
 }
