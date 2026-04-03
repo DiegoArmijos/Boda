@@ -1,0 +1,583 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Andrés & Mayra — 22 de Abril</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --dark: #1a1410;
+      --brown: #6b4f3a;
+      --blush: #e8d5c4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* PORTADA */
+    #portada {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: var(--dark);
+      overflow: hidden;
+    }
+    #portada::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.10) 0%, transparent 60%);
+    }
+    .petal {
+      position: absolute;
+      width: 6px;
+      height: 10px;
+      background: rgba(201,168,76,0.3);
+      border-radius: 50% 50% 50% 0;
+      animation: fall linear infinite;
+      opacity: 0;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+    .portada-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      animation: fadeUp 1.5s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .save-the-date {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .nombres {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+    }
+    .nombres .ampersand {
+      color: var(--gold);
+      font-size: 0.8em;
+    }
+    .linea-oro {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+    }
+    .fecha-portada {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+      color: var(--gold-light);
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      animation: bounce 2s ease infinite;
+    }
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(201,168,76,0.6), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 6rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      font-style: italic;
+      text-align: center;
+      color: var(--dark);
+      margin-bottom: 3rem;
+    }
+
+    /* CUENTA REGRESIVA */
+    #cuenta {
+      background: var(--dark);
+      max-width: 100%;
+      padding: 6rem 2rem;
+    }
+    #cuenta .section-label { color: var(--gold); }
+    #cuenta .section-title { color: var(--cream); }
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 4vw, 4rem);
+      flex-wrap: wrap;
+    }
+    .countdown-item { text-align: center; min-width: 80px; }
+    .countdown-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+    .countdown-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+    .countdown-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      color: var(--gold);
+      opacity: 0.3;
+      align-self: flex-start;
+      padding-top: 0.2rem;
+    }
+
+    /* DETALLES */
+    .detalles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .detalle-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border: 1px solid var(--gold-light);
+      position: relative;
+    }
+    .detalle-card::before, .detalle-card::after {
+      content: '◆';
+      position: absolute;
+      color: var(--gold);
+      font-size: 0.5rem;
+    }
+    .detalle-card::before { top: -0.4rem; left: 50%; transform: translateX(-50%); }
+    .detalle-card::after  { bottom: -0.4rem; left: 50%; transform: translateX(-50%); }
+    .detalle-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+    .detalle-titulo {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .detalle-texto {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--brown);
+      line-height: 1.4;
+    }
+
+    /* GALERÍA */
+    #galeria { background: var(--blush); max-width: 100%; }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 250px 250px;
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .galeria-item { overflow: hidden; position: relative; }
+    .galeria-item:first-child { grid-row: 1 / 3; }
+    .galeria-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: sepia(20%) brightness(0.95);
+    }
+    .galeria-item:hover img {
+      transform: scale(1.05);
+      filter: sepia(0%) brightness(1);
+    }
+    .galeria-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--gold-light), var(--blush));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--brown);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* FORMULARIO */
+    #rsvp { max-width: 600px; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--gold-light);
+      padding: 0.75rem 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-bottom-color: var(--gold); }
+    .form-group select { cursor: pointer; appearance: none; -webkit-appearance: none; }
+    .asistencia-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .asistencia-opt {
+      border: 1px solid var(--gold-light);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--brown);
+      position: relative;
+    }
+    .asistencia-opt input { position: absolute; opacity: 0; width: 0; }
+    .asistencia-opt:has(input:checked) {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: white;
+    }
+    .btn-enviar {
+      display: block;
+      width: 100%;
+      padding: 1.2rem;
+      background: var(--dark);
+      color: var(--gold);
+      border: none;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 2rem;
+      text-transform: uppercase;
+    }
+    .btn-enviar:hover { background: var(--gold); color: var(--dark); }
+    .mensaje-exito {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      background: var(--dark);
+      color: var(--cream);
+    }
+    .mensaje-exito .check { font-size: 2rem; color: var(--gold); display: block; margin-bottom: 1rem; }
+    .mensaje-exito p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: 3rem 2rem;
+      color: rgba(255,255,255,0.3);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+    }
+    footer .footer-nombres {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 0.5rem;
+      font-style: normal;
+    }
+    .ornamento {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 0.5em;
+      margin: 2rem 0;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 600px) {
+      .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .galeria-item:first-child { grid-row: auto; }
+      .countdown-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section id="portada">
+  <div class="petal" style="left:10%; animation-duration:8s; animation-delay:0s; width:8px; height:12px;"></div>
+  <div class="petal" style="left:25%; animation-duration:11s; animation-delay:2s;"></div>
+  <div class="petal" style="left:40%; animation-duration:9s; animation-delay:4s; width:5px; height:8px;"></div>
+  <div class="petal" style="left:60%; animation-duration:13s; animation-delay:1s;"></div>
+  <div class="petal" style="left:75%; animation-duration:10s; animation-delay:3s; width:9px; height:14px;"></div>
+  <div class="petal" style="left:88%; animation-duration:8s; animation-delay:5s;"></div>
+
+  <div class="portada-content">
+    <p class="save-the-date">Save the Date</p>
+    <div class="nombres">
+      Andrés<br>
+      <span class="ampersand">&</span><br>
+      Mayra
+    </div>
+    <div class="linea-oro"></div>
+    <p class="fecha-portada">22 · IV · 2026 &nbsp;·&nbsp; 11:00 AM</p>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section id="cuenta">
+  <p class="section-label">Faltan</p>
+  <h2 class="section-title">La espera está por terminar</h2>
+  <div class="countdown-grid">
+    <div class="countdown-item">
+      <span class="countdown-num" id="dias">00</span>
+      <span class="countdown-label">Días</span>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-item">
+      <span class="countdown-num" id="horas">00</span>
+      <span class="countdown-label">Horas</span>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-item">
+      <span class="countdown-num" id="minutos">00</span>
+      <span class="countdown-label">Minutos</span>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-item">
+      <span class="countdown-num" id="segundos">00</span>
+      <span class="countdown-label">Segundos</span>
+    </div>
+  </div>
+</section>
+
+<!-- DETALLES -->
+<section id="detalles">
+  <p class="section-label">El gran día</p>
+  <h2 class="section-title">Detalles de la celebración</h2>
+  <div class="detalles-grid">
+    <div class="detalle-card">
+      <span class="detalle-icon">📅</span>
+      <p class="detalle-titulo">Fecha</p>
+      <p class="detalle-texto">Martes<br>22 de Abril, 2026</p>
+    </div>
+    <div class="detalle-card">
+      <span class="detalle-icon">🕐</span>
+      <p class="detalle-titulo">Hora</p>
+      <p class="detalle-texto">11:00 AM<br>Ceremonia</p>
+    </div>
+    <div class="detalle-card">
+      <span class="detalle-icon">🌿</span>
+      <p class="detalle-titulo">Lugar</p>
+      <p class="detalle-texto">Por confirmar<br><small style="font-size:0.85rem; color:#999;">Te avisaremos pronto</small></p>
+    </div>
+  </div>
+  <div class="ornamento">✦ &nbsp; ✦ &nbsp; ✦</div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div style="max-width:900px; margin:0 auto; padding: 6rem 2rem;">
+    <p class="section-label">Nuestra historia</p>
+    <h2 class="section-title">Momentos juntos</h2>
+    <div class="galeria-grid">
+
+      <div class="galeria-item">
+        <img src="{{ url_for('static', filename='img/foto1.jpg') }}" alt="foto 1">
+      </div>
+
+      <div class="galeria-item">
+        <img src="{{ url_for('static', filename='img/foto2.jpg') }}" alt="foto 2">
+      </div>
+
+      <div class="galeria-item">
+        <img src="{{ url_for('static', filename='img/foto3.jpg') }}" alt="foto 3">
+      </div>
+
+      <div class="galeria-item">
+        <img src="{{ url_for('static', filename='img/foto4.jpg') }}" alt="foto 4">
+      </div>
+
+      <div class="galeria-item">
+        <img src="{{ url_for('static', filename='img/foto5.jpg') }}" alt="foto 5">
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- RSVP -->
+<section id="rsvp">
+  <p class="section-label">Confirmación</p>
+  <h2 class="section-title">¿Nos acompañas?</h2>
+
+  <form id="form-rsvp">
+    <div class="form-group">
+      <label>Tu nombre completo</label>
+      <input type="text" name="nombre" placeholder="Escribe tu nombre..." required />
+    </div>
+    <div class="form-group">
+      <label>¿Cuántas personas asistirán?</label>
+      <select name="personas">
+        <option value="1">Solo yo</option>
+        <option value="2">2 personas</option>
+        <option value="3">3 personas</option>
+        <option value="4">4 o más personas</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>¿Confirmas tu asistencia?</label>
+      <div class="asistencia-opts">
+        <label class="asistencia-opt">
+          <input type="radio" name="asistencia" value="si" required />
+          ✓ &nbsp; Con mucho gusto
+        </label>
+        <label class="asistencia-opt">
+          <input type="radio" name="asistencia" value="no" />
+          ✗ &nbsp; No podré asistir
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Mensaje para los novios (opcional)</label>
+      <textarea name="mensaje" rows="3" placeholder="Comparte un deseo o mensaje..."></textarea>
+    </div>
+    <button type="submit" class="btn-enviar">Confirmar asistencia</button>
+  </form>
+
+  <div class="mensaje-exito" id="exito">
+    <span class="check">✦</span>
+    <p>¡Gracias! Tu confirmación fue registrada.<br>¡Los esperamos con mucho amor!</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-nombres">Andrés & Mayra</p>
+  <p>Con amor, los esperamos el 22 de abril</p>
+</footer>
+
+<script>
+  function updateCountdown() {
+    const boda = new Date('2026-04-22T11:00:00');
+    const ahora = new Date();
+    const diff = boda - ahora;
+
+    if (diff <= 0) {
+      document.querySelector('.countdown-grid').innerHTML =
+        '<p style="color:var(--gold); font-family:\'Cormorant Garamond\',serif; font-size:2rem; font-style:italic;">¡Hoy es el gran día! 💍</p>';
+      return;
+    }
+
+    const dias    = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const horas   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const segs    = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('dias').textContent     = String(dias).padStart(2,'0');
+    document.getElementById('horas').textContent    = String(horas).padStart(2,'0');
+    document.getElementById('minutos').textContent  = String(minutos).padStart(2,'0');
+    document.getElementById('segundos').textContent = String(segs).padStart(2,'0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  document.getElementById('form-rsvp').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const datos = Object.fromEntries(new FormData(this));
+    try {
+      const res = await fetch('/confirmar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+      });
+      if (res.ok) {
+        this.style.display = 'none';
+        document.getElementById('exito').style.display = 'block';
+      }
+    } catch (err) {
+      alert('Hubo un error. Inténtalo de nuevo.');
+    }
+  });
+</script>
+</body>
+</html>

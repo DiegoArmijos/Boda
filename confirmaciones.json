@@ -1,0 +1,15 @@
+{
+  "resumen": {
+    "total": 1,
+    "confirmados": 1,
+    "no_asisten": 0
+  },
+  "lista": [
+    {
+      "nombre": "Diego",
+      "personas": "3",
+      "asistencia": "si",
+      "mensaje": "dsadas"
+    }
+  ]
+}

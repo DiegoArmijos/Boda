@@ -1,0 +1,3 @@
+.galeria-item:first-child img {
+  object-position: 60% top;
+}
