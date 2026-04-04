@@ -17,7 +17,7 @@
       --brown: #6b4f3a;
       --blush: #e8e0d0;
       --text: #3a3228;
-      --bg-soft: #e9ece4; /* El tono de la cuenta regresiva */
+      --bg-soft: #e9ece4;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -157,37 +157,6 @@
       50%       { transform: translateX(-50%) translateY(8px); }
     }
 
-    /* ── INVITACIÓN ── */
-    #invitacion {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 6rem 2rem;
-      text-align: center;
-    }
-    .invitacion-titulo {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      color: var(--olive);
-      margin-bottom: 1.5rem;
-      line-height: 1.2;
-    }
-    .invitacion-detalles {
-      font-family: 'Cinzel', serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      color: var(--olive-light);
-      margin: 1.5rem 0;
-      line-height: 2.2;
-    }
-    .invitacion-texto {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
-      font-style: italic;
-      color: var(--brown);
-      line-height: 1.9;
-      margin-top: 1.5rem;
-    }
-
     /* ── CUENTA REGRESIVA ── */
     #cuenta {
       background: var(--olive-dark);
@@ -236,22 +205,21 @@
 
     /* ── DETALLES ── */
     .detalles-grid {
-      display: flex; 
+      display: flex;
       justify-content: center;
-      flex-wrap: wrap; 
+      flex-wrap: wrap;
       gap: 3rem;
       max-width: 1300px;
       margin: 0 auto;
       padding: 4rem 2rem;
     }
-
     .detalle-card {
       flex: 1;
-      min-width: 350px; 
+      min-width: 350px;
       max-width: 400px;
       background: #fff;
       padding: 5rem 3rem;
-      border: 1px solid rgba(74, 92, 63, 0.1);
+      border: 1px solid rgba(74,92,63,0.1);
       box-shadow: 0 20px 50px rgba(0,0,0,0.08);
       text-align: center;
       display: flex;
@@ -259,7 +227,6 @@
       align-items: center;
       border-radius: 12px;
     }
-
     .detalle-icon-img {
       width: 180px;
       height: 180px;
@@ -271,11 +238,7 @@
       background: white;
       transition: transform 0.3s ease;
     }
-
-    .detalle-icon-img:hover {
-      transform: scale(1.1);
-    }
-
+    .detalle-icon-img:hover { transform: scale(1.1); }
     .detalle-titulo {
       font-family: 'Cinzel', serif;
       font-size: 1.2rem;
@@ -284,7 +247,6 @@
       margin-bottom: 1.5rem;
       font-weight: 700;
     }
-
     .detalle-texto {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.8rem;
@@ -292,9 +254,8 @@
       line-height: 1.3;
       font-style: italic;
     }
-
     .detalle-texto small {
-      font-size: 2.1 rem !important;
+      font-size: 1.1rem !important;
       color: var(--olive-dark) !important;
       display: block;
       margin-top: 1rem;
@@ -306,28 +267,29 @@
 
     /* ── GALERÍA ── */
     #galeria {
-        background-color: var(--bg-soft);
-        padding: 6rem 2rem;
-        text-align: center;
+      background-color: var(--bg-soft);
+      padding: 6rem 2rem;
+      text-align: center;
     }
     .galeria-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-auto-rows: 280px; 
+      grid-auto-rows: 280px;
       gap: 1rem;
       max-width: 900px;
       margin: 0 auto;
     }
-    .galeria-item { 
-      overflow: hidden; 
+    .galeria-item {
+      overflow: hidden;
       position: relative;
       width: 100%;
       height: 100%;
+      cursor: pointer;
     }
     .galeria-item img {
-      width: 100%; 
+      width: 100%;
       height: 100%;
-      object-fit: cover; 
+      object-fit: cover;
       transition: transform 0.6s ease;
       filter: sepia(15%) brightness(0.97);
     }
@@ -336,16 +298,79 @@
       filter: sepia(0%) brightness(1);
     }
 
-    /* ── NUEVA SECCIÓN INVITACIÓN ESPECIAL ── */
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    #lightbox.activo { display: flex; }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      animation: zoomIn 0.3s ease;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    #lightbox-cerrar {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      color: white;
+      font-size: 2.5rem;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+      background: none;
+      border: none;
+      font-family: sans-serif;
+      line-height: 1;
+    }
+    #lightbox-cerrar:hover { opacity: 1; }
+    #lightbox-prev,
+    #lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      font-size: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    #lightbox-prev { left: 1.5rem; }
+    #lightbox-next { right: 1.5rem; }
+    #lightbox-prev:hover,
+    #lightbox-next:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── INVITACIÓN ESPECIAL ── */
     #invitacion-especial {
       background-color: var(--bg-soft);
       padding: 8rem 2rem;
       text-align: center;
     }
-    .inv-esp-content {
-      max-width: 850px;
-      margin: 0 auto;
-    }
+    .inv-esp-content { max-width: 850px; margin: 0 auto; }
     .firmas-esp {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(3.5rem, 8vw, 5.5rem);
@@ -404,7 +429,7 @@
       transform: translateY(-3px);
     }
 
-    /* ── FORMULARIO ── */
+    /* ── FORMULARIO RSVP ── */
     #rsvp { max-width: 800px; margin: 0 auto; padding: 8rem 2rem; }
     .section-label {
       font-family: 'Cinzel', serif;
@@ -431,7 +456,9 @@
       color: var(--olive);
       margin-bottom: 1rem;
     }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
       width: 100%;
       background: transparent;
       border: none;
@@ -442,20 +469,25 @@
       color: var(--text);
       outline: none;
     }
+
+    /* 3 opciones de asistencia */
     .asistencia-opts {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 1.5rem;
     }
     .asistencia-opt {
       border: 1px solid rgba(74,92,63,0.3);
-      padding: 2rem;
+      padding: 1.8rem 1rem;
       text-align: center;
       cursor: pointer;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       color: var(--brown);
       transition: all 0.3s;
+      line-height: 1.4;
+      border-radius: 8px;
+      position: relative;
     }
     .asistencia-opt input { position: absolute; opacity: 0; }
     .asistencia-opt:has(input:checked) {
@@ -463,6 +495,12 @@
       border-color: var(--olive);
       color: white;
     }
+    .asistencia-opt .opt-icon {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
     .btn-enviar {
       display: block;
       width: 100%;
@@ -479,6 +517,15 @@
     }
     .btn-enviar:hover { background: var(--gold); color: #fff; }
 
+    .mensaje-exito {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--olive);
+    }
+
     /* ── FOOTER ── */
     footer {
       background: var(--olive-dark);
@@ -494,66 +541,126 @@
       margin-bottom: 1rem;
     }
 
-    @media (max-width: 600px) {
+    /* ── OVERLAY INICIO ── */
+    #overlay-inicio {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: #2d3428;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1s ease;
+    }
+    .contenido-bienvenida {
+      text-align: center;
+      color: #f3e5ab;
+      padding: 20px;
+      max-width: 80%;
+    }
+    .contenido-bienvenida p {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+    }
+    #btn-entrar {
+      background-color: #f3e5ab;
+      color: #2d3428;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-radius: 50px;
+      letter-spacing: 2px;
+      transition: transform 0.3s;
+      font-family: 'Cinzel', serif;
+    }
+    #btn-entrar:hover { transform: scale(1.1); }
+
+    @media (max-width: 700px) {
       .galeria-grid { grid-template-columns: 1fr 1fr; }
       .asistencia-opts { grid-template-columns: 1fr; }
       .detalle-card { min-width: 100%; }
+      #lightbox-prev { left: 0.5rem; }
+      #lightbox-next { right: 0.5rem; }
+    }
+    /* ── TEXTOS MÁS OSCUROS ── */
+
+    /* Fecha en portada */
+    .fecha-portada {
+      color: #d4c48a;
     }
 
-
-    #overlay-inicio {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #2d3428; /* El verde oscuro de tu invitación */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    transition: opacity 1s ease;
+    /* Detalles de la celebración - textos pequeños */
+    .invitacion-detalles {
+      color: var(--olive-dark);
     }
 
-    .contenido-bienvenida {
-        text-align: center;
-        color: #f3e5ab; /* Color crema/dorado */
-        padding: 20px;
-        max-width: 80%;
+    /* Subtexto small dentro de detalle-texto (ej: dirección) */
+    .detalle-texto small {
+      color: var(--olive-dark) !important;
+      font-size: 1.1rem !important;
     }
 
-    .contenido-bienvenida p {
-        font-size: 1.5rem;
-        margin-bottom: 30px;
-        font-family: 'Playfair Display', serif; /* O la que estés usando */
+    /* Etiquetas del formulario */
+    .form-group label {
+      color: var(--olive-dark);
     }
 
-    #btn-entrar {
-        background-color: #f3e5ab;
-        color: #2d3428;
-        border: none;
-        padding: 15px 40px;
-        font-size: 1.2rem;
-        cursor: pointer;
-        border-radius: 50px;
-        letter-spacing: 2px;
-        transition: transform 0.3s;
+    /* Section label (pequeño texto arriba del título) */
+    .section-label {
+      color: var(--olive);
     }
 
-    #btn-entrar:hover {
-        transform: scale(1.1);
+    /* Countdown labels */
+    .countdown-label {
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Fecha y monograma en invitación especial */
+    .fecha-esp {
+      color: var(--olive-dark);
+    }
+    .monograma-esp {
+      color: var(--olive-dark);
+    }
+
+    .opt-img {
+      display: block;
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+      transition: transform 0.3s ease;
+    }
+
+    .asistencia-opt:has(input:checked) .opt-img {
+      transform: scale(1.03);
     }
   </style>
 </head>
 <body>
 
+<!-- OVERLAY DE BIENVENIDA -->
 <div id="overlay-inicio">
   <div class="contenido-bienvenida">
-      <p>Queremos que seas parte del día más importante de nuestras vidas</p>
-      <button id="btn-entrar">ENTRAR</button>
+    <p>Queremos que seas parte del día más importante de nuestras vidas</p>
+    <button id="btn-entrar">ENTRAR</button>
   </div>
 </div>
 
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-cerrar">&times;</button>
+  <button id="lightbox-prev">&#8249;</button>
+  <img id="lightbox-img" src="" alt="Foto ampliada">
+  <button id="lightbox-next">&#8250;</button>
+</div>
+
+<!-- PORTADA -->
 <section id="portada">
   <svg class="flor-deco tl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M10,180 Q40,100 100,80 Q60,40 20,60 Q60,20 100,50 Q80,10 40,10" stroke="#7a8c6e" stroke-width="2" fill="none"/>
@@ -580,6 +687,7 @@
   <div class="scroll-hint">scroll</div>
 </section>
 
+<!-- CUENTA REGRESIVA -->
 <section id="cuenta">
   <h2 class="section-title">La espera está por terminar</h2>
   <div class="countdown-grid">
@@ -605,6 +713,7 @@
   </div>
 </section>
 
+<!-- DETALLES -->
 <section id="detalles">
   <p class="section-label">Información</p>
   <h2 class="section-title">Detalles de la celebración</h2>
@@ -614,13 +723,11 @@
       <p class="detalle-titulo">Fecha</p>
       <p class="detalle-texto">Miércoles<br>22 de Abril, 2026</p>
     </div>
-
     <div class="detalle-card">
       <img src="{{ url_for('static', filename='img/Hora1.jpg') }}" alt="Hora" class="detalle-icon-img">
       <p class="detalle-titulo">Hora</p>
       <p class="detalle-texto">11:00 AM<br>Ceremonia civil</p>
     </div>
-
     <div class="detalle-card">
       <a href="https://maps.app.goo.gl/s9aW5PGg5ctREtaM8" target="_blank" style="text-decoration: none;">
         <img src="{{ url_for('static', filename='img/Ubicacion.jpg') }}" class="detalle-icon-img" alt="Ubicación">
@@ -634,40 +741,39 @@
   </div>
 </section>
 
+<!-- GALERÍA -->
 <section id="galeria">
   <h2 class="section-title">Nuestro compromiso</h2>
   <div class="galeria-grid">
-    <div class="galeria-item"><img src="{{ url_for('static', filename='img/foto1.jpg') }}"></div>
-    <div class="galeria-item"><img src="{{ url_for('static', filename='img/foto2.jpg') }}"></div>
-    <div class="galeria-item"><img src="{{ url_for('static', filename='img/foto3.jpg') }}"></div>
-    <div class="galeria-item"><img src="{{ url_for('static', filename='img/foto4.jpg') }}"></div>
-    <div class="galeria-item"><img src="{{ url_for('static', filename='img/foto5.jpg') }}"></div>
-    <div class="galeria-item"><img src="{{ url_for('static', filename='img/foto6.jpg') }}"></div>
+    <div class="galeria-item" data-index="0"><img src="{{ url_for('static', filename='img/foto1.jpg') }}" alt="Foto 1"></div>
+    <div class="galeria-item" data-index="1"><img src="{{ url_for('static', filename='img/foto2.jpg') }}" alt="Foto 2"></div>
+    <div class="galeria-item" data-index="2"><img src="{{ url_for('static', filename='img/foto3.jpg') }}" alt="Foto 3"></div>
+    <div class="galeria-item" data-index="3"><img src="{{ url_for('static', filename='img/foto4.jpg') }}" alt="Foto 4"></div>
+    <div class="galeria-item" data-index="4"><img src="{{ url_for('static', filename='img/foto5.jpg') }}" alt="Foto 5"></div>
+    <div class="galeria-item" data-index="5"><img src="{{ url_for('static', filename='img/foto6.jpg') }}" alt="Foto 6"></div>
   </div>
 </section>
 
+<!-- INVITACIÓN ESPECIAL -->
 <section id="invitacion-especial">
   <div class="inv-esp-content">
     <h2 class="firmas-esp">Andrés & Mayra</h2>
     <div class="monograma-esp">A&M</div>
     <p class="fecha-esp">22 de Abril | 11:00 AM</p>
-    
     <h3 class="titulo-esp">¡¡Nos vamos a casar!!</h3>
-    
     <div class="texto-emotivo">
       <p>Te invitamos a nuestro día más especial.</p>
       <p>Después de recorrer juntos este camino, hoy damos un paso más hacia nuestro futuro.</p>
       <p>Queremos que formes parte de este día tan importante para nosotros.</p>
       <p><strong>¡Esperamos contar contigo!</strong></p>
     </div>
-
     <div class="card-almuerzo">
       <p class="detalle-titulo" style="color:var(--gold)">Almuerzo de Celebración</p>
-      <p class="detalle-texto" style="font-size: 1.5rem; margin-bottom: 2rem;">
+      <p class="detalle-texto" style="font-size:1.5rem; margin-bottom:2rem;">
         <strong>Dirección:</strong> Ali's Parrilladas & Pizzería<br>
         Calle Suiza, 170102, Quito
       </p>
-      <p class="invitacion-texto" style="margin-bottom: 3rem;">
+      <p class="invitacion-texto" style="margin-bottom:3rem;">
         Luego de la boda civil, nos gustaría compartir un almuerzo contigo. Confírmanos si podrás acompañarnos.
       </p>
       <a href="https://maps.app.goo.gl/N9hyrDub61ALFNMa9" target="_blank" class="btn-ubicacion-almuerzo">
@@ -677,8 +783,8 @@
   </div>
 </section>
 
+<!-- RSVP -->
 <section id="rsvp">
-  <p class="section-label">Confirmación</p>
   <h2 class="section-title">¿Nos acompañas?</h2>
   <form id="form-rsvp">
     <div class="form-group">
@@ -693,13 +799,22 @@
       </select>
     </div>
     <div class="form-group">
-      <label>¿Confirmas tu asistencia?</label>
+      <label>¿Cómo nos acompañas?</label>
       <div class="asistencia-opts">
         <label class="asistencia-opt">
-          <input type="radio" name="asistencia" value="si" required /> ✓ Con mucho gusto
+          <input type="radio" name="asistencia" value="ceremonia" required>
+          <img src="{{ url_for('static', filename='img/solocompromiso.jpg') }}" class="opt-img" alt="Solo ceremonia">
+          Confirmo ir a la ceremonia
         </label>
         <label class="asistencia-opt">
-          <input type="radio" name="asistencia" value="no" /> ✗ No podré asistir
+          <input type="radio" name="asistencia" value="ceremonia_almuerzo">
+          <img src="{{ url_for('static', filename='img/compromisoyalmuerzo.jpg') }}" class="opt-img" alt="Ceremonia y almuerzo">
+          Confirmo ir a la ceremonia y al almuerzo
+        </label>
+        <label class="asistencia-opt">
+          <input type="radio" name="asistencia" value="no">
+          <img src="{{ url_for('static', filename='img/noir.jpg') }}" class="opt-img" alt="No puedo asistir">
+          No podré asistir
         </label>
       </div>
     </div>
@@ -710,7 +825,7 @@
     <button type="submit" class="btn-enviar">Confirmar asistencia</button>
   </form>
   <div class="mensaje-exito" id="exito">
-    <span class="check">🌿</span>
+    <span style="font-size:2rem">🍀</span>
     <p>¡Gracias! Tu confirmación fue registrada.</p>
   </div>
 </section>
@@ -720,27 +835,34 @@
   <p>Con amor, los esperamos el 22 de abril 🌿</p>
 </footer>
 
+<audio id="musicaBoda" loop>
+  <source src="{{ url_for('static', filename='audio/musica_boda.mp3') }}" type="audio/mpeg">
+</audio>
+
 <script>
+  /* ── CUENTA REGRESIVA ── */
   function updateCountdown() {
     const boda = new Date('2026-04-22T11:00:00');
     const ahora = new Date();
     const diff = boda - ahora;
     if (diff <= 0) {
-      document.querySelector('.countdown-grid').innerHTML = '<p>¡Hoy es el gran día! 💍</p>';
+      document.querySelector('.countdown-grid').innerHTML =
+        '<p style="color:var(--gold);font-family:Cormorant Garamond,serif;font-size:2rem">¡Hoy es el gran día! 💍</p>';
       return;
     }
-    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const dias    = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const horas   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const segs = Math.floor((diff % (1000 * 60)) / 1000);
-    document.getElementById('dias').textContent = String(dias).padStart(2,'0');
-    document.getElementById('horas').textContent = String(horas).padStart(2,'0');
-    document.getElementById('minutos').textContent = String(minutos).padStart(2,'0');
+    const segs    = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('dias').textContent     = String(dias).padStart(2,'0');
+    document.getElementById('horas').textContent    = String(horas).padStart(2,'0');
+    document.getElementById('minutos').textContent  = String(minutos).padStart(2,'0');
     document.getElementById('segundos').textContent = String(segs).padStart(2,'0');
   }
   setInterval(updateCountdown, 1000);
   updateCountdown();
 
+  /* ── FORMULARIO RSVP ── */
   document.getElementById('form-rsvp').addEventListener('submit', async function(e) {
     e.preventDefault();
     const datos = Object.fromEntries(new FormData(this));
@@ -758,10 +880,71 @@
       alert('Error al enviar. Inténtalo de nuevo.');
     }
   });
+
+  /* ── LIGHTBOX GALERÍA ── */
+  const galeriaItems = document.querySelectorAll('.galeria-item');
+  const lightbox     = document.getElementById('lightbox');
+  const lightboxImg  = document.getElementById('lightbox-img');
+  let indiceActual   = 0;
+
+  const imagenes = Array.from(galeriaItems).map(item => item.querySelector('img').src);
+
+  function abrirLightbox(indice) {
+    indiceActual = indice;
+    lightboxImg.src = imagenes[indiceActual];
+    lightbox.classList.add('activo');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function cerrarLightbox() {
+    lightbox.classList.remove('activo');
+    document.body.style.overflow = '';
+  }
+
+  function navegar(dir) {
+    indiceActual = (indiceActual + dir + imagenes.length) % imagenes.length;
+    lightboxImg.src = imagenes[indiceActual];
+  }
+
+  galeriaItems.forEach((item, i) => {
+    item.addEventListener('click', () => abrirLightbox(i));
+  });
+
+  document.getElementById('form-rsvp').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const datos = Object.fromEntries(new FormData(this));
+
+  // Calcular número real de personas
+  const personasSeleccionadas = parseInt(datos.personas);
+  datos.personas_count = personasSeleccionadas;
+
+  try {
+    const res = await fetch('/confirmar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos)
+    });
+    if (res.ok) {
+      this.style.display = 'none';
+      document.getElementById('exito').style.display = 'block';
+    }
+    } catch (err) {
+      alert('Error al enviar. Inténtalo de nuevo.');
+    }
+  });
+
+  lightbox.addEventListener('click', function(e) {
+    if (e.target === lightbox) cerrarLightbox();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (!lightbox.classList.contains('activo')) return;
+    if (e.key === 'Escape')     cerrarLightbox();
+    if (e.key === 'ArrowLeft')  navegar(-1);
+    if (e.key === 'ArrowRight') navegar(1);
+  });
 </script>
-<audio id="musicaBoda" loop>
-    <source src="{{ url_for('static', filename='audio/musica_boda.mp3') }}" type="audio/mpeg">
-</audio>
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
-</html> 
+</body>
+</html>

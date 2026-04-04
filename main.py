@@ -15,19 +15,37 @@ def leer_confirmaciones():
 def guardar_confirmacion(datos):
     confirmaciones = leer_confirmaciones()
     confirmaciones.append(datos)
-    
-    total_si = sum(1 for c in confirmaciones if c.get("asistencia") == "si")
-    total_no = sum(1 for c in confirmaciones if c.get("asistencia") == "no")
-    
+
+    total_ceremonia          = sum(1 for c in confirmaciones if c.get("asistencia") == "ceremonia")
+    total_ceremonia_almuerzo = sum(1 for c in confirmaciones if c.get("asistencia") == "ceremonia_almuerzo")
+    total_no                 = sum(1 for c in confirmaciones if c.get("asistencia") == "no")
+
+    # Sumar personas reales
+    personas_ceremonia = sum(
+        int(c.get("personas_count", 1))
+        for c in confirmaciones if c.get("asistencia") == "ceremonia"
+    )
+    personas_ceremonia_almuerzo = sum(
+        int(c.get("personas_count", 1))
+        for c in confirmaciones if c.get("asistencia") == "ceremonia_almuerzo"
+    )
+
     resultado = {
         "resumen": {
-            "total": len(confirmaciones),
-            "confirmados": total_si,
+            "total_respuestas": len(confirmaciones),
+            "solo_ceremonia": {
+                "confirmaciones": total_ceremonia,
+                "personas": personas_ceremonia
+            },
+            "ceremonia_y_almuerzo": {
+                "confirmaciones": total_ceremonia_almuerzo,
+                "personas": personas_ceremonia_almuerzo
+            },
             "no_asisten": total_no
         },
         "lista": confirmaciones
     }
-    
+
     with open(DATOS_FILE, "w") as f:
         json.dump(resultado, f, ensure_ascii=False, indent=2)
 
@@ -40,17 +58,37 @@ def confirmar():
     datos = request.get_json()
     if not datos or not datos.get("nombre"):
         return jsonify({"error": "Faltan datos"}), 400
+    if datos.get("asistencia") not in ("ceremonia", "ceremonia_almuerzo", "no"):
+        return jsonify({"error": "Opción de asistencia inválida"}), 400
     guardar_confirmacion(datos)
     return jsonify({"ok": True}), 200
 
 @app.route("/admin")
 def admin():
     confirmaciones = leer_confirmaciones()
-    total_si  = sum(1 for c in confirmaciones if c.get("asistencia") == "si")
-    total_no  = sum(1 for c in confirmaciones if c.get("asistencia") == "no")
+    total_ceremonia          = sum(1 for c in confirmaciones if c.get("asistencia") == "ceremonia")
+    total_ceremonia_almuerzo = sum(1 for c in confirmaciones if c.get("asistencia") == "ceremonia_almuerzo")
+    total_no                 = sum(1 for c in confirmaciones if c.get("asistencia") == "no")
+
+    personas_ceremonia = sum(
+        int(c.get("personas_count", 1))
+        for c in confirmaciones if c.get("asistencia") == "ceremonia"
+    )
+    personas_ceremonia_almuerzo = sum(
+        int(c.get("personas_count", 1))
+        for c in confirmaciones if c.get("asistencia") == "ceremonia_almuerzo"
+    )
+
     return jsonify({
-        "total": len(confirmaciones),
-        "confirmados": total_si,
+        "total_respuestas": len(confirmaciones),
+        "solo_ceremonia": {
+            "confirmaciones": total_ceremonia,
+            "personas": personas_ceremonia
+        },
+        "ceremonia_y_almuerzo": {
+            "confirmaciones": total_ceremonia_almuerzo,
+            "personas": personas_ceremonia_almuerzo
+        },
         "no_asisten": total_no,
         "lista": confirmaciones
     })

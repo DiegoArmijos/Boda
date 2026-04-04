@@ -1,1 +1,9 @@
-[]
+{
+  "resumen": {
+    "total_respuestas": 0,
+    "solo_ceremonia": { "confirmaciones": 0, "personas": 0 },
+    "ceremonia_y_almuerzo": { "confirmaciones": 0, "personas": 0 },
+    "no_asisten": 0
+  },
+  "lista": []
+}

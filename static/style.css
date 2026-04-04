@@ -1,3 +1,8 @@
 .galeria-item:first-child img {
   object-position: 80% top;
 }
+@media (max-width: 700px) {
+  .galeria-item[data-index="0"] img {
+    object-position: 20% center;
+  }
+}
